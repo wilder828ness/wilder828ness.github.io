@@ -448,7 +448,7 @@
                             <input id="fs-admin-ends" type="datetime-local" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-4 py-2 text-sm">
                         </div>
                         <div>
-                            <label class="text-xs text-slate-400 mb-2 block">Select Products for Sale (choose up to 6)</label>
+                            <label class="text-xs text-slate-400 mb-2 block">Feature products (optional — up to 6). Leave blank to send shoppers to all inventory.</label>
                             <div id="fs-product-checkboxes" class="grid grid-cols-2 gap-2 text-sm max-h-40 overflow-y-auto bg-slate-800 border border-slate-700 rounded-2xl p-3"></div>
                         </div>
                         <p class="text-xs text-slate-500">Share link: <span class="text-cyan-400 select-all">https://nubztoys.com/?sale=1</span></p>
@@ -2332,7 +2332,11 @@
             if (!grid) return;
             grid.innerHTML = '';
             if (saleProducts.length === 0) {
-                grid.innerHTML = '<p class="text-slate-500 col-span-3 text-center">No sale running right now — check back soon!</p>';
+                grid.innerHTML = fsIsLive(currentFlashSale)
+                    ? `<div class="col-span-full text-center py-4">
+                           <a href="/inventory" class="inline-block px-10 py-4 bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-black font-black rounded-3xl">Shop the Sale →</a>
+                       </div>`
+                    : '<p class="text-slate-500 col-span-3 text-center">No sale running right now — check back soon!</p>';
                 return;
             }
             saleProducts.forEach(p => {
@@ -2487,7 +2491,6 @@
             if (!endsVal) { showToast('Pick when the sale ends', 'error'); return null; }
             const ends = new Date(endsVal);
             if (isNaN(ends) || ends.getTime() <= Date.now() + 60000) { showToast('End time must be in the future', 'error'); return null; }
-            if (ids.length === 0) { showToast('Pick at least one product', 'error'); return null; }
             if (ids.length > 6)   { showToast('Pick 6 products or fewer', 'error'); return null; }
             const row = { id: 1, active: true, mode, title, subtitle, ends_at: ends.toISOString(),
                           product_ids: ids, updated_at: new Date().toISOString() };
