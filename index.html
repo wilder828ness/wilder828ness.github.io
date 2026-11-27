@@ -321,17 +321,21 @@
             <div class="text-xs uppercase tracking-[4px] text-yellow-400 font-bold mb-3">⚡ Limited Time Only</div>
             <h2 id="flash-sale-title" class="section-header gradient-title mb-3">FLASH SALE</h2>
             <p id="flash-sale-subtitle" class="text-slate-400 text-lg mb-8">Deals so good they should be illegal. Ends when the clock hits zero.</p>
-            <div class="flex justify-center gap-4 mb-4">
-                <div class="bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 text-center min-w-[80px]">
-                    <div id="fs-hours" class="text-4xl font-black text-fuchsia-400 font-mono">00</div>
+            <div id="flash-sale-clock" class="flex justify-center gap-3 sm:gap-4 mb-4">
+                <div class="bg-slate-900 border border-slate-700 rounded-2xl px-4 sm:px-6 py-4 text-center min-w-[70px]">
+                    <div class="fs-d text-4xl font-black text-fuchsia-400 font-mono">00</div>
+                    <div class="text-xs text-slate-500 uppercase tracking-widest mt-1">Days</div>
+                </div>
+                <div class="bg-slate-900 border border-slate-700 rounded-2xl px-4 sm:px-6 py-4 text-center min-w-[70px]">
+                    <div class="fs-h text-4xl font-black text-fuchsia-400 font-mono">00</div>
                     <div class="text-xs text-slate-500 uppercase tracking-widest mt-1">Hrs</div>
                 </div>
-                <div class="bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 text-center min-w-[80px]">
-                    <div id="fs-mins" class="text-4xl font-black text-fuchsia-400 font-mono">00</div>
+                <div class="bg-slate-900 border border-slate-700 rounded-2xl px-4 sm:px-6 py-4 text-center min-w-[70px]">
+                    <div class="fs-m text-4xl font-black text-fuchsia-400 font-mono">00</div>
                     <div class="text-xs text-slate-500 uppercase tracking-widest mt-1">Min</div>
                 </div>
-                <div class="bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 text-center min-w-[80px]">
-                    <div id="fs-secs" class="text-4xl font-black text-fuchsia-400 font-mono">00</div>
+                <div class="bg-slate-900 border border-slate-700 rounded-2xl px-4 sm:px-6 py-4 text-center min-w-[70px]">
+                    <div class="fs-s text-4xl font-black text-fuchsia-400 font-mono">00</div>
                     <div class="text-xs text-slate-500 uppercase tracking-widest mt-1">Sec</div>
                 </div>
             </div>
@@ -433,29 +437,21 @@
                 <!-- FLASH SALE MANAGER -->
                 <div class="mb-6 border border-yellow-600 rounded-2xl p-6 bg-yellow-950/20">
                     <h4 class="font-semibold text-lg mb-1 text-yellow-400">⚡ Flash Sale Manager</h4>
-                    <p class="text-xs text-slate-500 mb-4">Configure and launch a flash sale. It can show as a full page or a pop-up overlay.</p>
+                    <p class="text-xs text-slate-500 mb-2">Launch a sale every visitor sees, for minutes or days. It ends itself when the clock hits zero.</p>
+                    <p id="fs-admin-status" class="text-xs font-semibold mb-4 text-slate-400">⚪ No sale running</p>
 
                     <div class="space-y-3 mb-4">
                         <input id="fs-admin-title" placeholder="Sale Headline (e.g. WEEKEND FLASH SALE)" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-4 py-2 text-sm">
-                        <input id="fs-admin-subtitle" placeholder="Subtitle (e.g. Up to 50% off — today only!)" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-4 py-2 text-sm">
-                        <div class="grid grid-cols-3 gap-3">
-                            <div>
-                                <label class="text-xs text-slate-400 mb-1 block">Hours</label>
-                                <input id="fs-admin-hours" type="number" min="0" max="72" value="4" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-4 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="text-xs text-slate-400 mb-1 block">Minutes</label>
-                                <input id="fs-admin-mins" type="number" min="0" max="59" value="0" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-4 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="text-xs text-slate-400 mb-1 block">Seconds</label>
-                                <input id="fs-admin-secs" type="number" min="0" max="59" value="0" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-4 py-2 text-sm">
-                            </div>
+                        <input id="fs-admin-subtitle" placeholder="Subtitle (e.g. Up to 50% off — this weekend only!)" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-4 py-2 text-sm">
+                        <div>
+                            <label class="text-xs text-slate-400 mb-1 block">Sale ends (your local time)</label>
+                            <input id="fs-admin-ends" type="datetime-local" class="w-full bg-slate-800 border border-slate-700 rounded-2xl px-4 py-2 text-sm">
                         </div>
                         <div>
                             <label class="text-xs text-slate-400 mb-2 block">Select Products for Sale (choose up to 6)</label>
                             <div id="fs-product-checkboxes" class="grid grid-cols-2 gap-2 text-sm max-h-40 overflow-y-auto bg-slate-800 border border-slate-700 rounded-2xl p-3"></div>
                         </div>
+                        <p class="text-xs text-slate-500">Share link: <span class="text-cyan-400 select-all">https://nubztoys.com/?sale=1</span></p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -464,6 +460,9 @@
                         </button>
                         <button onclick="launchFlashSalePopup()" class="py-3 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold rounded-2xl text-sm">
                             Launch as Pop-up
+                        </button>
+                        <button onclick="endFlashSale()" class="col-span-2 py-3 border border-red-500/60 text-red-300 hover:bg-red-950/40 font-bold rounded-2xl text-sm">
+                            End Sale Now
                         </button>
                     </div>
                 </div>
@@ -2262,8 +2261,33 @@
         }
 
 
-        // ─── FLASH SALE ───────────────────────────────────────────────────────
+        // ─── FLASH SALE (saved in Supabase: public.flash_sale, single row id=1) ──
+        // Every visitor reads the same row. Only a signed-in admin can change it.
         let flashSaleTimer = null;
+        let currentFlashSale = null;          // the row from Supabase
+        const FS_SEEN_KEY = 'nubz_fs_popup_seen';
+
+        function fsEsc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+                ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        function fsIsLive(row) {
+            return !!(row && row.active && row.ends_at && new Date(row.ends_at).getTime() > Date.now());
+        }
+
+        function fsSaleProducts(row) {
+            const ids = ((row && row.product_ids) || []).map(String);
+            return ids.map(id => products.find(p => String(p.id) === id)).filter(Boolean);
+        }
+
+        // datetime-local value <-> ISO
+        function fsToLocalInput(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
 
         function renderFlashSaleProductCheckboxes() {
             const container = document.getElementById('fs-product-checkboxes');
@@ -2272,131 +2296,241 @@
                 container.innerHTML = '<span class="text-xs text-slate-500">No products yet — add some first.</span>';
                 return;
             }
+            const chosen = ((currentFlashSale && currentFlashSale.product_ids) || []).map(String);
             container.innerHTML = products.map(p => `
                 <label class="flex items-center gap-x-2 text-sm">
-                    <input type="checkbox" class="fs-product-check accent-yellow-400" value="${p.id}">
-                    ${p.name}
+                    <input type="checkbox" class="fs-product-check accent-yellow-400" value="${p.id}" ${chosen.includes(String(p.id)) ? 'checked' : ''}>
+                    ${fsEsc(p.name)}
                 </label>`).join('');
+            // Pre-fill the form from the saved sale
+            if (currentFlashSale) {
+                const t = document.getElementById('fs-admin-title');
+                const s = document.getElementById('fs-admin-subtitle');
+                const e = document.getElementById('fs-admin-ends');
+                if (t && !t.value) t.value = currentFlashSale.title || '';
+                if (s && !s.value) s.value = currentFlashSale.subtitle || '';
+                if (e && !e.value && fsIsLive(currentFlashSale)) e.value = fsToLocalInput(currentFlashSale.ends_at);
+            }
+            renderFlashSaleAdminStatus();
         }
 
-        function getFlashSaleConfig() {
-            const title    = document.getElementById('fs-admin-title').value.trim()    || 'FLASH SALE';
-            const subtitle = document.getElementById('fs-admin-subtitle').value.trim() || 'Limited time deals — shop before they\'re gone!';
-            const hours    = parseInt(document.getElementById('fs-admin-hours').value)  || 0;
-            const mins     = parseInt(document.getElementById('fs-admin-mins').value)   || 0;
-            const secs     = parseInt(document.getElementById('fs-admin-secs').value)   || 0;
-            const selectedIds = Array.from(document.querySelectorAll('.fs-product-check:checked')).map(cb => cb.value);
-            const saleProducts = products.filter(p => selectedIds.includes(String(p.id)));
-            return { title, subtitle, hours, mins, secs, saleProducts };
+        function renderFlashSaleAdminStatus() {
+            const el = document.getElementById('fs-admin-status');
+            if (!el) return;
+            if (fsIsLive(currentFlashSale)) {
+                const when = new Date(currentFlashSale.ends_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+                el.textContent = `🟢 LIVE as ${currentFlashSale.mode === 'page' ? 'page' : 'pop-up'} — ends ${when}`;
+                el.className = 'text-xs font-semibold mb-4 text-emerald-400';
+            } else {
+                el.textContent = '⚪ No sale running';
+                el.className = 'text-xs font-semibold mb-4 text-slate-400';
+            }
         }
 
-        function buildFlashSaleGrid(saleProducts) {
-            const grid = document.getElementById('flash-sale-grid');
+        function buildFlashSaleGrid(saleProducts, gridId) {
+            const grid = document.getElementById(gridId || 'flash-sale-grid');
             if (!grid) return;
             grid.innerHTML = '';
             if (saleProducts.length === 0) {
-                grid.innerHTML = '<p class="text-slate-500 col-span-3 text-center">No products selected for this sale.</p>';
+                grid.innerHTML = '<p class="text-slate-500 col-span-3 text-center">No sale running right now — check back soon!</p>';
                 return;
             }
             saleProducts.forEach(p => {
                 const img = (p.images && p.images[0]) || p.image || 'https://picsum.photos/id/106/600/400';
                 const savings = p.compare_to && p.compare_to > p.price
                     ? Math.round((1 - p.price / p.compare_to) * 100) : null;
+                const ss = (typeof stockState === 'function') ? stockState(p) : {};
+                const btn = (ss.soldOut || ss.onOrder)
+                    ? `<button disabled class="w-full py-2.5 bg-slate-700 text-slate-400 font-bold rounded-2xl text-sm cursor-not-allowed">${ss.soldOut ? 'Sold Out' : 'On Order'}</button>`
+                    : `<button onclick="addToCart(${p.id})" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-black font-bold rounded-2xl text-sm">+ Add to Cart</button>`;
                 const card = document.createElement('div');
                 card.className = 'bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden relative';
                 card.innerHTML = `
                     ${savings ? `<div class="absolute top-3 left-3 bg-red-600 text-white text-xs font-black px-3 py-1 rounded-full z-10">-${savings}%</div>` : ''}
                     <img src="${img}" class="w-full h-48 object-cover object-top" onerror="this.src='https://picsum.photos/id/106/600/400'">
                     <div class="p-5">
-                        <div class="font-semibold text-sm mb-3 line-clamp-2">${p.name}</div>
+                        <div class="font-semibold text-sm mb-3 line-clamp-2">${fsEsc(p.name)}</div>
                         <div class="flex items-baseline gap-2 mb-4">
                             <span class="text-2xl font-black text-cyan-400">$${(p.price||0).toFixed(2)}</span>
-                            ${p.compare_to && p.compare_to > p.price ? `<span class="text-sm text-slate-500 line-through">$${p.compare_to.toFixed(2)}</span>` : ''}
+                            ${p.compare_to && p.compare_to > p.price ? `<span class="text-sm text-slate-500 line-through">$${Number(p.compare_to).toFixed(2)}</span>` : ''}
                         </div>
-                        <button onclick="addToCart(${p.id})" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-black font-bold rounded-2xl text-sm">+ Add to Cart</button>
+                        ${btn}
                     </div>`;
                 grid.appendChild(card);
             });
         }
 
-        function startFlashSaleCountdown(totalSeconds) {
+        function fsSetClock(ms) {
+            const t = Math.max(0, Math.floor(ms / 1000));
+            const parts = { d: Math.floor(t / 86400), h: Math.floor((t % 86400) / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
+            Object.keys(parts).forEach(k => document.querySelectorAll('.fs-' + k)
+                .forEach(el => el.textContent = String(parts[k]).padStart(2, '0')));
+            const fb = document.getElementById('fs-float-time');
+            if (fb) fb.textContent = parts.d > 0
+                ? `${String(parts.d).padStart(2,'0')}d ${String(parts.h).padStart(2,'0')}h ${String(parts.m).padStart(2,'0')}m`
+                : `${String(parts.h).padStart(2,'0')}h ${String(parts.m).padStart(2,'0')}m ${String(parts.s).padStart(2,'0')}s`;
+        }
+
+        function startFlashSaleCountdown(endsAtIso) {
             if (flashSaleTimer) clearInterval(flashSaleTimer);
-            let remaining = totalSeconds;
+            const end = new Date(endsAtIso).getTime();
             function tick() {
-                if (remaining <= 0) { clearInterval(flashSaleTimer); return; }
-                remaining--;
-                const h = Math.floor(remaining / 3600);
-                const m = Math.floor((remaining % 3600) / 60);
-                const s = remaining % 60;
-                const hEl = document.getElementById('fs-hours');
-                const mEl = document.getElementById('fs-mins');
-                const sEl = document.getElementById('fs-secs');
-                if (hEl) hEl.textContent = String(h).padStart(2,'0');
-                if (mEl) mEl.textContent = String(m).padStart(2,'0');
-                if (sEl) sEl.textContent = String(s).padStart(2,'0');
+                const left = end - Date.now();
+                fsSetClock(left);
+                if (left <= 0) { clearInterval(flashSaleTimer); flashSaleTimer = null; fsSaleEnded(); }
             }
             tick();
             flashSaleTimer = setInterval(tick, 1000);
         }
 
-        function applyFlashSaleConfig(cfg) {
-            const titleEl    = document.getElementById('flash-sale-title');
-            const subtitleEl = document.getElementById('flash-sale-subtitle');
-            if (titleEl)    titleEl.textContent    = cfg.title;
-            if (subtitleEl) subtitleEl.textContent = cfg.subtitle;
-            buildFlashSaleGrid(cfg.saleProducts);
-            const totalSecs = cfg.hours * 3600 + cfg.mins * 60 + cfg.secs;
-            startFlashSaleCountdown(totalSecs);
+        function fsRemoveOverlay() { const o = document.getElementById('flash-sale-overlay'); if (o) o.remove(); }
+        function fsRemoveFloat()   { const f = document.getElementById('fs-float-btn');       if (f) f.remove(); }
+
+        // Clock hit zero (or admin ended it): clear everything for this visitor.
+        function fsSaleEnded() {
+            fsRemoveOverlay(); fsRemoveFloat();
+            if (currentFlashSale) currentFlashSale.active = false;
+            buildFlashSaleGrid([]);
+            fsSetClock(0);
+            renderFlashSaleAdminStatus();
         }
 
-        function launchFlashSalePage() {
-            const cfg = getFlashSaleConfig();
-            closeAdmin();
-            applyFlashSaleConfig(cfg);
-            showPage('flash-sale');
+        function fsShowFloat() {
+            if (document.getElementById('fs-float-btn')) return;
+            const b = document.createElement('button');
+            b.id = 'fs-float-btn';
+            b.className = 'fixed bottom-5 right-5 z-[120] bg-gradient-to-r from-yellow-400 to-fuchsia-500 text-black font-black text-sm px-4 py-3 rounded-full shadow-2xl';
+            b.innerHTML = '⚡ SALE — <span id="fs-float-time" class="font-mono">--</span>';
+            b.onclick = () => { fsRemoveOverlay(); showPage('flash-sale'); };
+            document.body.appendChild(b);
         }
 
-        function launchFlashSalePopup() {
-            const cfg = getFlashSaleConfig();
-            closeAdmin();
-            applyFlashSaleConfig(cfg);
-
-            const existing = document.getElementById('flash-sale-overlay');
-            if (existing) existing.remove();
-
+        function fsShowPopup(row) {
+            fsRemoveOverlay();
             const overlay = document.createElement('div');
             overlay.id = 'flash-sale-overlay';
             overlay.className = 'fixed inset-0 bg-black/80 z-[130] flex items-center justify-center p-6';
+            overlay.onclick = (e) => { if (e.target === overlay) fsRemoveOverlay(); };
+            const box = (k, label) => `<div class="text-center"><div class="fs-${k} text-3xl font-black text-fuchsia-400 font-mono">00</div><div class="text-xs text-slate-500 uppercase tracking-widest">${label}</div></div>`;
+            const colon = '<div class="text-center text-2xl font-black text-slate-600 pt-1">:</div>';
             overlay.innerHTML = `
                 <div class="bg-slate-900 border border-yellow-600/40 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
                     <div class="flex justify-between items-center p-6 border-b border-slate-800">
                         <div>
                             <div class="text-xs text-yellow-400 font-bold tracking-widest uppercase mb-1">⚡ Limited Time</div>
-                            <h3 id="fs-popup-title" class="text-2xl font-black gradient-title">${cfg.title}</h3>
-                            <p class="text-slate-400 text-sm mt-1">${cfg.subtitle}</p>
+                            <h3 class="text-2xl font-black gradient-title">${fsEsc(row.title || 'FLASH SALE')}</h3>
+                            <p class="text-slate-400 text-sm mt-1">${fsEsc(row.subtitle || '')}</p>
                         </div>
-                        <button onclick="document.getElementById('flash-sale-overlay').remove(); if(flashSaleTimer) clearInterval(flashSaleTimer);"
-                                class="text-3xl text-slate-400 hover:text-white ml-4 flex-shrink-0">×</button>
+                        <button onclick="fsRemoveOverlay()" class="text-3xl text-slate-400 hover:text-white ml-4 flex-shrink-0" aria-label="Close">×</button>
                     </div>
-                    <div class="flex justify-center gap-4 py-5 border-b border-slate-800">
-                        <div class="text-center"><div id="fs-hours" class="text-3xl font-black text-fuchsia-400 font-mono">00</div><div class="text-xs text-slate-500 uppercase tracking-widest">Hrs</div></div>
-                        <div class="text-center text-2xl font-black text-slate-600 pt-1">:</div>
-                        <div class="text-center"><div id="fs-mins" class="text-3xl font-black text-fuchsia-400 font-mono">00</div><div class="text-xs text-slate-500 uppercase tracking-widest">Min</div></div>
-                        <div class="text-center text-2xl font-black text-slate-600 pt-1">:</div>
-                        <div class="text-center"><div id="fs-secs" class="text-3xl font-black text-fuchsia-400 font-mono">00</div><div class="text-xs text-slate-500 uppercase tracking-widest">Sec</div></div>
+                    <div class="flex justify-center gap-3 py-5 border-b border-slate-800">
+                        ${box('d','Days')}${colon}${box('h','Hrs')}${colon}${box('m','Min')}${colon}${box('s','Sec')}
                     </div>
-                    <div id="flash-sale-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-6"></div>
+                    <div id="flash-sale-popup-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-6"></div>
                     <div class="p-6 pt-0 text-center">
-                        <button onclick="document.getElementById('flash-sale-overlay').remove(); if(flashSaleTimer) clearInterval(flashSaleTimer); showPage('flash-sale');"
+                        <button onclick="fsRemoveOverlay(); showPage('flash-sale');"
                                 class="px-8 py-3 border border-white/20 hover:bg-white/5 rounded-3xl text-sm font-semibold">
                             View Full Sale Page →
                         </button>
                     </div>
                 </div>`;
             document.body.appendChild(overlay);
-            buildFlashSaleGrid(cfg.saleProducts);
-            const totalSecs = cfg.hours * 3600 + cfg.mins * 60 + cfg.secs;
-            startFlashSaleCountdown(totalSecs);
+            buildFlashSaleGrid(fsSaleProducts(row), 'flash-sale-popup-grid');
+            fsSetClock(new Date(row.ends_at).getTime() - Date.now());
+        }
+
+        // Put a live sale on screen. popupNow = show the pop-up regardless of "seen".
+        function applyFlashSale(row, popupNow, noPopup) {
+            currentFlashSale = row;
+            renderFlashSaleAdminStatus();
+            if (!fsIsLive(row)) { fsSaleEnded(); return; }
+            const titleEl    = document.getElementById('flash-sale-title');
+            const subtitleEl = document.getElementById('flash-sale-subtitle');
+            if (titleEl)    titleEl.textContent    = row.title || 'FLASH SALE';
+            if (subtitleEl) subtitleEl.textContent = row.subtitle || '';
+            buildFlashSaleGrid(fsSaleProducts(row));
+            fsShowFloat();
+            startFlashSaleCountdown(row.ends_at);
+            if (row.mode === 'popup' && !noPopup) {
+                let seen = null;
+                try { seen = sessionStorage.getItem(FS_SEEN_KEY); } catch (e) {}
+                const stamp = String(row.updated_at || row.ends_at);
+                if (popupNow || seen !== stamp) {
+                    setTimeout(() => { if (fsIsLive(currentFlashSale)) fsShowPopup(row); }, popupNow ? 0 : 1500);
+                    try { sessionStorage.setItem(FS_SEEN_KEY, stamp); } catch (e) {}
+                }
+            }
+        }
+
+        async function loadFlashSale() {
+            const wantSalePage = new URLSearchParams(window.location.search).get('sale') === '1';
+            if (wantSalePage) window.history.replaceState({}, '', '/');
+            let row = null;
+            if (window.supabaseInstance) {
+                try {
+                    const { data, error } = await window.supabaseInstance
+                        .from('flash_sale').select('*').eq('id', 1).maybeSingle();
+                    if (error) console.warn('Flash sale load failed:', error.message);
+                    else row = data;
+                } catch (e) { console.warn('Flash sale load failed:', e); }
+            }
+            if (row) applyFlashSale(row, false, wantSalePage); else buildFlashSaleGrid([]);
+            if (wantSalePage) { fsRemoveOverlay(); showPage('flash-sale'); }
+        }
+
+        async function saveFlashSale(mode) {
+            if (!window.supabaseInstance) { showToast('Database not available — sale not saved', 'error'); return null; }
+            const title    = document.getElementById('fs-admin-title').value.trim()    || 'FLASH SALE';
+            const subtitle = document.getElementById('fs-admin-subtitle').value.trim() || 'Limited time deals — shop before they\'re gone!';
+            const endsVal  = document.getElementById('fs-admin-ends').value;
+            const ids = Array.from(document.querySelectorAll('.fs-product-check:checked')).map(cb => Number(cb.value));
+            if (!endsVal) { showToast('Pick when the sale ends', 'error'); return null; }
+            const ends = new Date(endsVal);
+            if (isNaN(ends) || ends.getTime() <= Date.now() + 60000) { showToast('End time must be in the future', 'error'); return null; }
+            if (ids.length === 0) { showToast('Pick at least one product', 'error'); return null; }
+            if (ids.length > 6)   { showToast('Pick 6 products or fewer', 'error'); return null; }
+            const row = { id: 1, active: true, mode, title, subtitle, ends_at: ends.toISOString(),
+                          product_ids: ids, updated_at: new Date().toISOString() };
+            const { data, error } = await window.supabaseInstance
+                .from('flash_sale').upsert(row).select().maybeSingle();
+            if (error) { showToast('Sale not saved: ' + error.message, 'error'); return null; }
+            showToast('⚡ Flash sale is live for every visitor');
+            return data || row;
+        }
+
+        async function launchFlashSalePage() {
+            const row = await saveFlashSale('page');
+            if (!row) return;
+            closeAdmin();
+            applyFlashSale(row, false);
+            showPage('flash-sale');
+        }
+
+        async function launchFlashSalePopup() {
+            const row = await saveFlashSale('popup');
+            if (!row) return;
+            closeAdmin();
+            applyFlashSale(row, true);
+        }
+
+        async function endFlashSale() {
+            if (!window.supabaseInstance) { showToast('Database not available', 'error'); return; }
+            if (!confirmEndSaleOk()) return;
+            const { error } = await window.supabaseInstance
+                .from('flash_sale').update({ active: false, updated_at: new Date().toISOString() }).eq('id', 1);
+            if (error) { showToast('Could not end sale: ' + error.message, 'error'); return; }
+            if (flashSaleTimer) { clearInterval(flashSaleTimer); flashSaleTimer = null; }
+            fsSaleEnded();
+            showToast('Flash sale ended');
+        }
+
+        // Two-click confirm without a browser dialog: first click arms, second ends.
+        let fsEndArmed = 0;
+        function confirmEndSaleOk() {
+            if (Date.now() - fsEndArmed < 5000) { fsEndArmed = 0; return true; }
+            fsEndArmed = Date.now();
+            showToast('Click End Sale Now again to confirm', 'warning');
+            return false;
         }
 
         // ─── INIT ─────────────────────────────────────────────────────────────
@@ -2415,6 +2549,7 @@
             updateCartCount();
             handleOrderReturn();
             renderImageManager();
+            await loadFlashSale();
             // Google Shopping "checkout" link: /?buy=<sku|id> → drop it in the cart
             // and open checkout, so a shopper lands mid-purchase from a Google listing.
             const buyId = new URLSearchParams(window.location.search).get('buy');
